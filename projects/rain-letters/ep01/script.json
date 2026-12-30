@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0",
+  "series_id": "rain-letters",
+  "episode": {
+    "number": 1,
+    "title": "The Folded Promise",
+    "language": "en",
+    "target_seconds": 24
+  },
+  "subtitles": true,
+  "cast": [
+    {
+      "id": "mira",
+      "asset_id": "mira",
+      "voice_id": "en_mira"
+    },
+    {
+      "id": "tavi",
+      "asset_id": "tavi",
+      "voice_id": "en_tavi"
+    }
+  ],
+  "shots": [
+    {
+      "id": "s01",
+      "environment_id": "rain_stop",
+      "target_seconds": 5,
+      "camera_id": "wide",
+      "actors": [
+        {
+          "character_id": "mira",
+          "position": "left",
+          "action_id": "idle",
+          "expression": "worried"
+        },
+        {
+          "character_id": "tavi",
+          "position": "right",
+          "action_id": "idle",
+          "expression": "smile"
+        }
+      ],
+      "dialogue": [],
+      "sfx": [
+        "rain"
+      ]
+    },
+    {
+      "id": "s02",
+      "environment_id": "rain_stop",
+      "target_seconds": 5,
+      "camera_id": "close_left",
+      "actors": [
+        {
+          "character_id": "mira",
+          "position": "left",
+          "action_id": "look_up",
+          "expression": "curious"
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "l1",
+          "speaker": "mira",
+          "text": "You came back."
+        }
+      ],
+      "sfx": [
+        "rain"
+      ]
+    },
+    {
+      "id": "s03",
+      "environment_id": "rain_stop",
+      "target_seconds": 5,
+      "camera_id": "close_right",
+      "actors": [
+        {
+          "character_id": "tavi",
+          "position": "right",
+          "action_id": "nod",
+          "expression": "smile"
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "l2",
+          "speaker": "tavi",
+          "text": "I promised I would."
+        }
+      ],
+      "sfx": [
+        "rain"
+      ]
+    },
+    {
+      "id": "s04",
+      "environment_id": "rain_stop",
+      "target_seconds": 6,
+      "camera_id": "two_shot",
+      "actors": [
+        {
+          "character_id": "mira",
+          "position": "left",
+          "action_id": "idle",
+          "expression": "smile"
+        },
+        {
+          "character_id": "tavi",
+          "position": "right",
+          "action_id": "present_note",
+          "expression": "smile"
+        }
+      ],
+      "dialogue": [],
+      "sfx": [
+        "rain"
+      ]
+    }
+  ],
+  "ending": {
+    "type": "cliffhanger",
+    "line": "What was on the note?",
+    "cta": "Follow for Part 2",
+    "duration_seconds": 3
+  }
+}

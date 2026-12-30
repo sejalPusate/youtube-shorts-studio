@@ -1,0 +1,61 @@
+.venv/
+__pycache__/
+.local/
+*.blend*
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+*.ogg
+*.flac
+*.png
+*.jpg
+*.jpeg
+*.exr
+*.glb
+*.fbx
+*.sqlite*
+*.db
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node.js
+node_modules/
+.next/
+dist/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Generated media
+renders/
+exports/
+previews/
+cache/
+*.mp4
+*.wav
+*.blend1
+
+# Local AI models
+models/
+*.onnx
+*.safetensors
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
