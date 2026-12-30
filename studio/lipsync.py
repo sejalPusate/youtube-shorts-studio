@@ -74,8 +74,10 @@ def compile_take(take: Path, edits: dict, seconds: float | None = None) -> Path:
     ids = [TypeAdapter(Id).validate_python(r['line']) for r in rows]
     if not ids or len(ids)!=len(set(ids)) or not isinstance(edits,dict) or edits.keys()-set(ids):
         raise ValueError('Expected unique line IDs and edits keyed by existing line ID')
-    if any(r['speaker'] not in ('mira','tavi') or r['language'] not in RECOGNIZERS for r in rows):
-        raise ValueError('Expected Mira or Tavi and language en or hi')
+    for row in rows:
+        TypeAdapter(Id).validate_python(row['speaker'])
+        if row['language'] not in RECOGNIZERS:
+            raise ValueError('Expected language en or hi')
     if seconds is not None and not 0 < seconds <= 600:
         raise ValueError('Duration must be positive and at most 600s')
     parent = DATA/'renders'/'phase5'

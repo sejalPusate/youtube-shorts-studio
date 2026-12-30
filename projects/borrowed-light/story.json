@@ -1,0 +1,810 @@
+﻿{
+  "schema_version": "2.0",
+  "series_id": "borrowed-light",
+  "title": "Borrowed Light",
+  "language": "en",
+  "premise": "A lighthouse engineer and her retired father guide a ferry home using the town's windows. The dark lighthouse exposes an old family wound.",
+  "cast": {
+    "isha": {
+      "name": "Isha",
+      "age": 29,
+      "face": "oval",
+      "hair": "bob",
+      "hair_color": "281b37",
+      "eyes": "447468",
+      "skin": "ec9c64",
+      "face_width": 0.95,
+      "eye_scale": 1.06,
+      "shoulders": 0.91,
+      "height": 0.99,
+      "accessories": [
+        "freckles",
+        "earrings"
+      ],
+      "voice": "en_f3",
+      "speed": 1.05,
+      "outfits": {
+        "studio": {
+          "style": "knit",
+          "fabric": "225364",
+          "accent": "55c6b4"
+        },
+        "storm": {
+          "style": "coat",
+          "fabric": "db8628",
+          "accent": "ffcc61",
+          "scarf": true
+        }
+      }
+    },
+    "nalin": {
+      "name": "Nalin",
+      "age": 63,
+      "face": "angular",
+      "hair": "curls",
+      "hair_color": "798699",
+      "eyes": "573324",
+      "skin": "bb6745",
+      "face_width": 1.09,
+      "eye_scale": 0.94,
+      "shoulders": 1.12,
+      "height": 1.03,
+      "accessories": [
+        "glasses",
+        "beard"
+      ],
+      "voice": "en_m4",
+      "outfits": {
+        "keeper": {
+          "style": "uniform",
+          "fabric": "203658",
+          "accent": "e7a953"
+        },
+        "home": {
+          "style": "knit",
+          "fabric": "733540",
+          "accent": "e98b52"
+        }
+      }
+    }
+  },
+  "locations": {
+    "tower": {
+      "setting": "room",
+      "time": "night",
+      "light": "warm",
+      "props": [
+        "clock",
+        "books",
+        "lamp"
+      ],
+      "sound": "clock"
+    },
+    "jetty": {
+      "setting": "coast",
+      "time": "night",
+      "light": "cool",
+      "weather": "rain",
+      "props": [
+        "boat",
+        "moon"
+      ],
+      "sound": "surf"
+    },
+    "haven": {
+      "setting": "coast",
+      "time": "dusk",
+      "light": "warm",
+      "props": [
+        "boat",
+        "beacon"
+      ],
+      "sound": "surf"
+    },
+    "workshop": {
+      "setting": "room",
+      "time": "day",
+      "light": "neutral",
+      "props": [
+        "books",
+        "lamp"
+      ]
+    }
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "The Dark Watch",
+      "starts_with": {
+        "beacon": "The tower lamp is failing.",
+        "family": "Isha blames Nalin for missing her mother's last night."
+      },
+      "ends_with": {
+        "beacon": "The ferry has turned. A second boat is signalling from the reef.",
+        "family": "Father and daughter are working together again."
+      },
+      "opens": [
+        "second_boat"
+      ],
+      "resolves": [],
+      "shots": [
+        {
+          "id": "blackout",
+          "scene": "tower",
+          "seconds": 3.5,
+          "camera": "portrait",
+          "move": "push",
+          "actors": [
+            {
+              "character": "isha",
+              "facing": "right",
+              "outfit": "studio",
+              "expression": "worried",
+              "action": "look_up"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_blackout",
+              "speaker": "isha",
+              "text": "Dad, the light's gone out."
+            }
+          ]
+        },
+        {
+          "id": "danger",
+          "scene": "tower",
+          "seconds": 5,
+          "camera": "portrait",
+          "move": "push",
+          "actors": [
+            {
+              "character": "nalin",
+              "facing": "left",
+              "outfit": "keeper",
+              "expression": "worried",
+              "action": "shake_head"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_danger",
+              "speaker": "nalin",
+              "text": "That ferry is heading for the reef."
+            }
+          ]
+        },
+        {
+          "id": "shore",
+          "scene": "jetty",
+          "seconds": 3,
+          "camera": "establish",
+          "move": "pan",
+          "actors": [],
+          "dialogue": [],
+          "transition": "fade"
+        },
+        {
+          "id": "signal",
+          "scene": "jetty",
+          "seconds": 3.5,
+          "camera": "portrait",
+          "move": "push",
+          "actors": [
+            {
+              "character": "isha",
+              "facing": "right",
+              "outfit": "storm",
+              "expression": "determined",
+              "action": "hand_to_heart"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_signal",
+              "speaker": "isha",
+              "text": "Give me your mirror."
+            }
+          ]
+        },
+        {
+          "id": "doubt",
+          "scene": "jetty",
+          "seconds": 3.7,
+          "camera": "two_shot",
+          "move": "push",
+          "actors": [
+            {
+              "character": "isha",
+              "facing": "right",
+              "outfit": "storm",
+              "expression": "worried",
+              "action": "idle"
+            },
+            {
+              "character": "nalin",
+              "facing": "left",
+              "outfit": "keeper",
+              "expression": "surprised",
+              "action": "shake_head"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_doubt",
+              "speaker": "nalin",
+              "text": "One mirror? In this rain?"
+            }
+          ]
+        },
+        {
+          "id": "plan",
+          "scene": "jetty",
+          "seconds": 5.5,
+          "camera": "medium",
+          "move": "push",
+          "actors": [
+            {
+              "character": "isha",
+              "facing": "right",
+              "outfit": "storm",
+              "expression": "smile",
+              "action": "look_up"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_plan",
+              "speaker": "isha",
+              "text": "A hundred windows. A hundred mirrors."
+            }
+          ]
+        },
+        {
+          "id": "call",
+          "scene": "jetty",
+          "seconds": 5.5,
+          "camera": "medium",
+          "move": "push",
+          "actors": [
+            {
+              "character": "nalin",
+              "facing": "left",
+              "outfit": "keeper",
+              "expression": "determined",
+              "action": "wave"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_call",
+              "speaker": "nalin",
+              "text": "Shine your lamps! Aim for the water!"
+            }
+          ]
+        },
+        {
+          "id": "turn",
+          "scene": "jetty",
+          "seconds": 4.3,
+          "camera": "two_shot",
+          "move": "pull",
+          "actors": [
+            {
+              "character": "isha",
+              "facing": "right",
+              "outfit": "storm",
+              "expression": "smile",
+              "action": "nod"
+            },
+            {
+              "character": "nalin",
+              "facing": "left",
+              "outfit": "keeper",
+              "expression": "determined",
+              "action": "idle"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_turn",
+              "speaker": "isha",
+              "text": "They're turning!"
+            }
+          ]
+        },
+        {
+          "id": "wait",
+          "scene": "jetty",
+          "seconds": 4,
+          "camera": "portrait",
+          "move": "push",
+          "actors": [
+            {
+              "character": "nalin",
+              "facing": "left",
+              "outfit": "keeper",
+              "expression": "worried",
+              "action": "look_up"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_wait",
+              "speaker": "nalin",
+              "text": "Wait. Three short flashes."
+            }
+          ]
+        },
+        {
+          "id": "question",
+          "scene": "jetty",
+          "seconds": 4,
+          "camera": "portrait",
+          "move": "push",
+          "actors": [
+            {
+              "character": "isha",
+              "facing": "right",
+              "outfit": "storm",
+              "expression": "worried",
+              "action": "idle"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_question",
+              "speaker": "isha",
+              "text": "That's a distress call."
+            }
+          ]
+        }
+      ],
+      "ending": {
+        "type": "cliffhanger",
+        "line": "Who else is out on the reef?",
+        "cta": "Follow for Part 2",
+        "seconds": 3
+      }
+    },
+    {
+      "number": 2,
+      "title": "The Logbook",
+      "starts_with": {
+        "beacon": "The ferry has turned. A second boat is signalling from the reef.",
+        "family": "Father and daughter are working together again."
+      },
+      "ends_with": {
+        "beacon": "A rescue crew is en route to the second boat.",
+        "family": "Isha found her mother's last message in the log."
+      },
+      "opens": [
+        "log"
+      ],
+      "resolves": [
+        "second_boat"
+      ],
+      "shots": [
+        {
+          "id": "count",
+          "scene": "jetty",
+          "seconds": 5,
+          "camera": "portrait",
+          "move": "push",
+          "actors": [
+            {
+              "character": "nalin",
+              "facing": "left",
+              "outfit": "keeper",
+              "expression": "worried",
+              "action": "nod"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_count",
+              "speaker": "nalin",
+              "text": "The ferry is safe. Count the flashes."
+            }
+          ]
+        },
+        {
+          "id": "pattern",
+          "scene": "jetty",
+          "seconds": 5,
+          "camera": "portrait",
+          "move": "push",
+          "actors": [
+            {
+              "character": "isha",
+              "facing": "right",
+              "outfit": "storm",
+              "expression": "worried",
+              "action": "look_up"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_pattern",
+              "speaker": "isha",
+              "text": "Three short. Three long. Three short."
+            }
+          ]
+        },
+        {
+          "id": "skiff",
+          "scene": "jetty",
+          "seconds": 5,
+          "camera": "portrait",
+          "move": "push",
+          "actors": [
+            {
+              "character": "nalin",
+              "facing": "left",
+              "outfit": "keeper",
+              "expression": "surprised",
+              "action": "look_up"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_skiff",
+              "speaker": "nalin",
+              "text": "It's the harbour pilot's boat."
+            }
+          ]
+        },
+        {
+          "id": "dispatch",
+          "scene": "tower",
+          "seconds": 6,
+          "camera": "medium",
+          "move": "push",
+          "actors": [
+            {
+              "character": "isha",
+              "facing": "right",
+              "outfit": "studio",
+              "expression": "determined",
+              "action": "wave"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_dispatch",
+              "speaker": "isha",
+              "text": "Rescue crew, head east of the reef."
+            }
+          ]
+        },
+        {
+          "id": "news",
+          "scene": "tower",
+          "seconds": 5,
+          "camera": "two_shot",
+          "move": "push",
+          "actors": [
+            {
+              "character": "isha",
+              "facing": "right",
+              "outfit": "studio",
+              "expression": "worried",
+              "action": "idle"
+            },
+            {
+              "character": "nalin",
+              "facing": "left",
+              "outfit": "keeper",
+              "expression": "smile",
+              "action": "nod"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_news",
+              "speaker": "nalin",
+              "text": "They've got his position."
+            }
+          ]
+        },
+        {
+          "id": "grief",
+          "scene": "tower",
+          "seconds": 6,
+          "camera": "portrait",
+          "move": "push",
+          "actors": [
+            {
+              "character": "isha",
+              "facing": "right",
+              "outfit": "studio",
+              "expression": "sad",
+              "action": "hand_to_heart"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_grief",
+              "speaker": "isha",
+              "text": "You were here when Mum died."
+            }
+          ]
+        },
+        {
+          "id": "reply",
+          "scene": "tower",
+          "seconds": 5,
+          "camera": "portrait",
+          "move": "push",
+          "actors": [
+            {
+              "character": "nalin",
+              "facing": "left",
+              "outfit": "keeper",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_reply",
+              "speaker": "nalin",
+              "text": "She radioed me that night."
+            }
+          ]
+        },
+        {
+          "id": "entry",
+          "scene": "tower",
+          "seconds": 5,
+          "camera": "portrait",
+          "move": "push",
+          "actors": [
+            {
+              "character": "isha",
+              "facing": "right",
+              "outfit": "studio",
+              "expression": "surprised",
+              "action": "look_up"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_entry",
+              "speaker": "isha",
+              "text": "That's her name in the log."
+            }
+          ]
+        }
+      ],
+      "ending": {
+        "type": "cliffhanger",
+        "line": "What did her mother say?",
+        "cta": "Join us for the finale",
+        "seconds": 3
+      }
+    },
+    {
+      "number": 3,
+      "title": "Two Keepers",
+      "starts_with": {
+        "beacon": "A rescue crew is en route to the second boat.",
+        "family": "Isha found her mother's last message in the log."
+      },
+      "ends_with": {
+        "beacon": "Both crews safe. Beacon repaired.",
+        "family": "Isha and Nalin now share the watch."
+      },
+      "opens": [],
+      "resolves": [
+        "log"
+      ],
+      "shots": [
+        {
+          "id": "voice",
+          "scene": "tower",
+          "seconds": 6,
+          "camera": "portrait",
+          "move": "push",
+          "actors": [
+            {
+              "character": "nalin",
+              "facing": "left",
+              "outfit": "keeper",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_voice",
+              "speaker": "nalin",
+              "text": "Her last words were for you."
+            }
+          ]
+        },
+        {
+          "id": "words",
+          "scene": "tower",
+          "seconds": 6,
+          "camera": "portrait",
+          "move": "push",
+          "actors": [
+            {
+              "character": "nalin",
+              "facing": "left",
+              "outfit": "keeper",
+              "expression": "sad",
+              "action": "hand_to_heart"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_words",
+              "speaker": "nalin",
+              "text": "Tell Isha she can choose her own shore."
+            }
+          ]
+        },
+        {
+          "id": "truth",
+          "scene": "tower",
+          "seconds": 6,
+          "camera": "portrait",
+          "move": "push",
+          "actors": [
+            {
+              "character": "isha",
+              "facing": "right",
+              "outfit": "studio",
+              "expression": "sad",
+              "action": "shake_head"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_truth",
+              "speaker": "isha",
+              "text": "I thought she wanted me to stay."
+            }
+          ]
+        },
+        {
+          "id": "choice",
+          "scene": "tower",
+          "seconds": 5,
+          "camera": "portrait",
+          "move": "push",
+          "actors": [
+            {
+              "character": "nalin",
+              "facing": "left",
+              "outfit": "keeper",
+              "expression": "smile",
+              "action": "nod"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_choice",
+              "speaker": "nalin",
+              "text": "You owe this tower nothing."
+            }
+          ]
+        },
+        {
+          "id": "safe",
+          "scene": "haven",
+          "seconds": 5,
+          "camera": "medium",
+          "move": "push",
+          "actors": [
+            {
+              "character": "isha",
+              "facing": "right",
+              "outfit": "storm",
+              "expression": "smile",
+              "action": "look_up"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_safe",
+              "speaker": "isha",
+              "text": "Both boats are home."
+            }
+          ]
+        },
+        {
+          "id": "repair",
+          "scene": "workshop",
+          "seconds": 5,
+          "camera": "two_shot",
+          "move": "push",
+          "actors": [
+            {
+              "character": "isha",
+              "facing": "right",
+              "outfit": "studio",
+              "expression": "worried",
+              "action": "idle"
+            },
+            {
+              "character": "nalin",
+              "facing": "left",
+              "outfit": "home",
+              "expression": "smile",
+              "action": "nod"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_repair",
+              "speaker": "nalin",
+              "text": "The new lamp works."
+            }
+          ]
+        },
+        {
+          "id": "leave",
+          "scene": "workshop",
+          "seconds": 5,
+          "camera": "portrait",
+          "move": "push",
+          "actors": [
+            {
+              "character": "nalin",
+              "facing": "left",
+              "outfit": "home",
+              "expression": "worried",
+              "action": "idle"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_leave",
+              "speaker": "nalin",
+              "text": "Where will you go now?"
+            }
+          ]
+        },
+        {
+          "id": "stay",
+          "scene": "haven",
+          "seconds": 7,
+          "camera": "two_shot",
+          "move": "push",
+          "actors": [
+            {
+              "character": "isha",
+              "facing": "right",
+              "outfit": "storm",
+              "expression": "smile",
+              "action": "hand_to_heart"
+            },
+            {
+              "character": "nalin",
+              "facing": "left",
+              "outfit": "keeper",
+              "expression": "determined",
+              "action": "idle"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_stay",
+              "speaker": "isha",
+              "text": "Home. Your watch ends at six. Mine starts then."
+            }
+          ]
+        }
+      ],
+      "ending": {
+        "type": "resolution",
+        "line": "For the first time in years, he slept.",
+        "cta": "The End",
+        "seconds": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,810 @@
+﻿{
+  "schema_version": "2.0",
+  "series_id": "borrowed-light",
+  "title": "उधार की रोशनी",
+  "language": "hi",
+  "premise": "A lighthouse engineer and her retired father guide a ferry home using the town's windows. The dark lighthouse exposes an old family wound.",
+  "cast": {
+    "isha": {
+      "name": "Isha",
+      "age": 29,
+      "face": "oval",
+      "hair": "bob",
+      "hair_color": "281b37",
+      "eyes": "447468",
+      "skin": "ec9c64",
+      "face_width": 0.95,
+      "eye_scale": 1.06,
+      "shoulders": 0.91,
+      "height": 0.99,
+      "accessories": [
+        "freckles",
+        "earrings"
+      ],
+      "voice": "hi_f3",
+      "speed": 1.05,
+      "outfits": {
+        "studio": {
+          "style": "knit",
+          "fabric": "225364",
+          "accent": "55c6b4"
+        },
+        "storm": {
+          "style": "coat",
+          "fabric": "db8628",
+          "accent": "ffcc61",
+          "scarf": true
+        }
+      }
+    },
+    "nalin": {
+      "name": "Nalin",
+      "age": 63,
+      "face": "angular",
+      "hair": "curls",
+      "hair_color": "798699",
+      "eyes": "573324",
+      "skin": "bb6745",
+      "face_width": 1.09,
+      "eye_scale": 0.94,
+      "shoulders": 1.12,
+      "height": 1.03,
+      "accessories": [
+        "glasses",
+        "beard"
+      ],
+      "voice": "hi_m3",
+      "outfits": {
+        "keeper": {
+          "style": "uniform",
+          "fabric": "203658",
+          "accent": "e7a953"
+        },
+        "home": {
+          "style": "knit",
+          "fabric": "733540",
+          "accent": "e98b52"
+        }
+      }
+    }
+  },
+  "locations": {
+    "tower": {
+      "setting": "room",
+      "time": "night",
+      "light": "warm",
+      "props": [
+        "clock",
+        "books",
+        "lamp"
+      ],
+      "sound": "clock"
+    },
+    "jetty": {
+      "setting": "coast",
+      "time": "night",
+      "light": "cool",
+      "weather": "rain",
+      "props": [
+        "boat",
+        "moon"
+      ],
+      "sound": "surf"
+    },
+    "haven": {
+      "setting": "coast",
+      "time": "dusk",
+      "light": "warm",
+      "props": [
+        "boat",
+        "beacon"
+      ],
+      "sound": "surf"
+    },
+    "workshop": {
+      "setting": "room",
+      "time": "day",
+      "light": "neutral",
+      "props": [
+        "books",
+        "lamp"
+      ]
+    }
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "अँधेरी रात",
+      "starts_with": {
+        "beacon": "The tower lamp is failing.",
+        "family": "Isha blames Nalin for missing her mother's last night."
+      },
+      "ends_with": {
+        "beacon": "The ferry has turned. A second boat is signalling from the reef.",
+        "family": "Father and daughter are working together again."
+      },
+      "opens": [
+        "second_boat"
+      ],
+      "resolves": [],
+      "shots": [
+        {
+          "id": "blackout",
+          "scene": "tower",
+          "seconds": 3.5,
+          "camera": "portrait",
+          "move": "push",
+          "actors": [
+            {
+              "character": "isha",
+              "facing": "right",
+              "outfit": "studio",
+              "expression": "worried",
+              "action": "look_up"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_blackout",
+              "speaker": "isha",
+              "text": "पापा, बत्ती बुझ गई।"
+            }
+          ]
+        },
+        {
+          "id": "danger",
+          "scene": "tower",
+          "seconds": 5,
+          "camera": "portrait",
+          "move": "push",
+          "actors": [
+            {
+              "character": "nalin",
+              "facing": "left",
+              "outfit": "keeper",
+              "expression": "worried",
+              "action": "shake_head"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_danger",
+              "speaker": "nalin",
+              "text": "नाव चट्टानों की ओर जा रही है।"
+            }
+          ]
+        },
+        {
+          "id": "shore",
+          "scene": "jetty",
+          "seconds": 3,
+          "camera": "establish",
+          "move": "pan",
+          "actors": [],
+          "dialogue": [],
+          "transition": "fade"
+        },
+        {
+          "id": "signal",
+          "scene": "jetty",
+          "seconds": 3.5,
+          "camera": "portrait",
+          "move": "push",
+          "actors": [
+            {
+              "character": "isha",
+              "facing": "right",
+              "outfit": "storm",
+              "expression": "determined",
+              "action": "hand_to_heart"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_signal",
+              "speaker": "isha",
+              "text": "मुझे अपना आईना दीजिए।"
+            }
+          ]
+        },
+        {
+          "id": "doubt",
+          "scene": "jetty",
+          "seconds": 3.7,
+          "camera": "two_shot",
+          "move": "push",
+          "actors": [
+            {
+              "character": "isha",
+              "facing": "right",
+              "outfit": "storm",
+              "expression": "worried",
+              "action": "idle"
+            },
+            {
+              "character": "nalin",
+              "facing": "left",
+              "outfit": "keeper",
+              "expression": "surprised",
+              "action": "shake_head"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_doubt",
+              "speaker": "nalin",
+              "text": "एक आईना? इस बारिश में?"
+            }
+          ]
+        },
+        {
+          "id": "plan",
+          "scene": "jetty",
+          "seconds": 5.5,
+          "camera": "medium",
+          "move": "push",
+          "actors": [
+            {
+              "character": "isha",
+              "facing": "right",
+              "outfit": "storm",
+              "expression": "smile",
+              "action": "look_up"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_plan",
+              "speaker": "isha",
+              "text": "सौ खिड़कियाँ हैं। सौ आईने।"
+            }
+          ]
+        },
+        {
+          "id": "call",
+          "scene": "jetty",
+          "seconds": 5.5,
+          "camera": "medium",
+          "move": "push",
+          "actors": [
+            {
+              "character": "nalin",
+              "facing": "left",
+              "outfit": "keeper",
+              "expression": "determined",
+              "action": "wave"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_call",
+              "speaker": "nalin",
+              "text": "सब अपनी रोशनी पानी की ओर करो!"
+            }
+          ]
+        },
+        {
+          "id": "turn",
+          "scene": "jetty",
+          "seconds": 4.3,
+          "camera": "two_shot",
+          "move": "pull",
+          "actors": [
+            {
+              "character": "isha",
+              "facing": "right",
+              "outfit": "storm",
+              "expression": "smile",
+              "action": "nod"
+            },
+            {
+              "character": "nalin",
+              "facing": "left",
+              "outfit": "keeper",
+              "expression": "determined",
+              "action": "idle"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_turn",
+              "speaker": "isha",
+              "text": "वे मुड़ रहे हैं!"
+            }
+          ]
+        },
+        {
+          "id": "wait",
+          "scene": "jetty",
+          "seconds": 4,
+          "camera": "portrait",
+          "move": "push",
+          "actors": [
+            {
+              "character": "nalin",
+              "facing": "left",
+              "outfit": "keeper",
+              "expression": "worried",
+              "action": "look_up"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_wait",
+              "speaker": "nalin",
+              "text": "रुको। तीन छोटी चमकें।"
+            }
+          ]
+        },
+        {
+          "id": "question",
+          "scene": "jetty",
+          "seconds": 4,
+          "camera": "portrait",
+          "move": "push",
+          "actors": [
+            {
+              "character": "isha",
+              "facing": "right",
+              "outfit": "storm",
+              "expression": "worried",
+              "action": "idle"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_question",
+              "speaker": "isha",
+              "text": "ये तो मदद का संकेत है।"
+            }
+          ]
+        }
+      ],
+      "ending": {
+        "type": "cliffhanger",
+        "line": "चट्टानों के पास और कौन है?",
+        "cta": "अगला भाग देखिए",
+        "seconds": 3
+      }
+    },
+    {
+      "number": 2,
+      "title": "रजिस्टर",
+      "starts_with": {
+        "beacon": "The ferry has turned. A second boat is signalling from the reef.",
+        "family": "Father and daughter are working together again."
+      },
+      "ends_with": {
+        "beacon": "A rescue crew is en route to the second boat.",
+        "family": "Isha found her mother's last message in the log."
+      },
+      "opens": [
+        "log"
+      ],
+      "resolves": [
+        "second_boat"
+      ],
+      "shots": [
+        {
+          "id": "count",
+          "scene": "jetty",
+          "seconds": 5,
+          "camera": "portrait",
+          "move": "push",
+          "actors": [
+            {
+              "character": "nalin",
+              "facing": "left",
+              "outfit": "keeper",
+              "expression": "worried",
+              "action": "nod"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_count",
+              "speaker": "nalin",
+              "text": "नाव बच गई। अब इशारे गिनो।"
+            }
+          ]
+        },
+        {
+          "id": "pattern",
+          "scene": "jetty",
+          "seconds": 5,
+          "camera": "portrait",
+          "move": "push",
+          "actors": [
+            {
+              "character": "isha",
+              "facing": "right",
+              "outfit": "storm",
+              "expression": "worried",
+              "action": "look_up"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_pattern",
+              "speaker": "isha",
+              "text": "तीन छोटे। तीन लंबे। फिर तीन छोटे।"
+            }
+          ]
+        },
+        {
+          "id": "skiff",
+          "scene": "jetty",
+          "seconds": 5,
+          "camera": "portrait",
+          "move": "push",
+          "actors": [
+            {
+              "character": "nalin",
+              "facing": "left",
+              "outfit": "keeper",
+              "expression": "surprised",
+              "action": "look_up"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_skiff",
+              "speaker": "nalin",
+              "text": "ये तो बंदरगाह वाले की नाव है।"
+            }
+          ]
+        },
+        {
+          "id": "dispatch",
+          "scene": "tower",
+          "seconds": 6,
+          "camera": "medium",
+          "move": "push",
+          "actors": [
+            {
+              "character": "isha",
+              "facing": "right",
+              "outfit": "studio",
+              "expression": "determined",
+              "action": "wave"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_dispatch",
+              "speaker": "isha",
+              "text": "बचाव दल, चट्टान के पूरब में जाओ।"
+            }
+          ]
+        },
+        {
+          "id": "news",
+          "scene": "tower",
+          "seconds": 5,
+          "camera": "two_shot",
+          "move": "push",
+          "actors": [
+            {
+              "character": "isha",
+              "facing": "right",
+              "outfit": "studio",
+              "expression": "worried",
+              "action": "idle"
+            },
+            {
+              "character": "nalin",
+              "facing": "left",
+              "outfit": "keeper",
+              "expression": "smile",
+              "action": "nod"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_news",
+              "speaker": "nalin",
+              "text": "उन्हें नाव मिल गई।"
+            }
+          ]
+        },
+        {
+          "id": "grief",
+          "scene": "tower",
+          "seconds": 6,
+          "camera": "portrait",
+          "move": "push",
+          "actors": [
+            {
+              "character": "isha",
+              "facing": "right",
+              "outfit": "studio",
+              "expression": "sad",
+              "action": "hand_to_heart"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_grief",
+              "speaker": "isha",
+              "text": "माँ के आखिरी दिन आप यहीं थे।"
+            }
+          ]
+        },
+        {
+          "id": "reply",
+          "scene": "tower",
+          "seconds": 5,
+          "camera": "portrait",
+          "move": "push",
+          "actors": [
+            {
+              "character": "nalin",
+              "facing": "left",
+              "outfit": "keeper",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_reply",
+              "speaker": "nalin",
+              "text": "उस रात उसने रेडियो पर बात की थी।"
+            }
+          ]
+        },
+        {
+          "id": "entry",
+          "scene": "tower",
+          "seconds": 5,
+          "camera": "portrait",
+          "move": "push",
+          "actors": [
+            {
+              "character": "isha",
+              "facing": "right",
+              "outfit": "studio",
+              "expression": "surprised",
+              "action": "look_up"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_entry",
+              "speaker": "isha",
+              "text": "रजिस्टर में माँ का नाम है।"
+            }
+          ]
+        }
+      ],
+      "ending": {
+        "type": "cliffhanger",
+        "line": "माँ ने क्या कहा था?",
+        "cta": "अंतिम भाग देखिए",
+        "seconds": 3
+      }
+    },
+    {
+      "number": 3,
+      "title": "दो रखवाले",
+      "starts_with": {
+        "beacon": "A rescue crew is en route to the second boat.",
+        "family": "Isha found her mother's last message in the log."
+      },
+      "ends_with": {
+        "beacon": "Both crews safe. Beacon repaired.",
+        "family": "Isha and Nalin now share the watch."
+      },
+      "opens": [],
+      "resolves": [
+        "log"
+      ],
+      "shots": [
+        {
+          "id": "voice",
+          "scene": "tower",
+          "seconds": 6,
+          "camera": "portrait",
+          "move": "push",
+          "actors": [
+            {
+              "character": "nalin",
+              "facing": "left",
+              "outfit": "keeper",
+              "expression": "sad",
+              "action": "idle"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_voice",
+              "speaker": "nalin",
+              "text": "उसका आखिरी पैगाम तुम्हारे लिए था।"
+            }
+          ]
+        },
+        {
+          "id": "words",
+          "scene": "tower",
+          "seconds": 6,
+          "camera": "portrait",
+          "move": "push",
+          "actors": [
+            {
+              "character": "nalin",
+              "facing": "left",
+              "outfit": "keeper",
+              "expression": "sad",
+              "action": "hand_to_heart"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_words",
+              "speaker": "nalin",
+              "text": "ईशा से कहना, वो अपना किनारा खुद चुने।"
+            }
+          ]
+        },
+        {
+          "id": "truth",
+          "scene": "tower",
+          "seconds": 6,
+          "camera": "portrait",
+          "move": "push",
+          "actors": [
+            {
+              "character": "isha",
+              "facing": "right",
+              "outfit": "studio",
+              "expression": "sad",
+              "action": "shake_head"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_truth",
+              "speaker": "isha",
+              "text": "मुझे लगा माँ चाहती थीं कि मैं यहीं रहूँ।"
+            }
+          ]
+        },
+        {
+          "id": "choice",
+          "scene": "tower",
+          "seconds": 5,
+          "camera": "portrait",
+          "move": "push",
+          "actors": [
+            {
+              "character": "nalin",
+              "facing": "left",
+              "outfit": "keeper",
+              "expression": "smile",
+              "action": "nod"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_choice",
+              "speaker": "nalin",
+              "text": "तुम पर इस मीनार का कोई कर्ज़ नहीं।"
+            }
+          ]
+        },
+        {
+          "id": "safe",
+          "scene": "haven",
+          "seconds": 5,
+          "camera": "medium",
+          "move": "push",
+          "actors": [
+            {
+              "character": "isha",
+              "facing": "right",
+              "outfit": "storm",
+              "expression": "smile",
+              "action": "look_up"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_safe",
+              "speaker": "isha",
+              "text": "दोनों नावें लौट आईं।"
+            }
+          ]
+        },
+        {
+          "id": "repair",
+          "scene": "workshop",
+          "seconds": 5,
+          "camera": "two_shot",
+          "move": "push",
+          "actors": [
+            {
+              "character": "isha",
+              "facing": "right",
+              "outfit": "studio",
+              "expression": "worried",
+              "action": "idle"
+            },
+            {
+              "character": "nalin",
+              "facing": "left",
+              "outfit": "home",
+              "expression": "smile",
+              "action": "nod"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_repair",
+              "speaker": "nalin",
+              "text": "नया बल्ब जल गया।"
+            }
+          ]
+        },
+        {
+          "id": "leave",
+          "scene": "workshop",
+          "seconds": 5,
+          "camera": "portrait",
+          "move": "push",
+          "actors": [
+            {
+              "character": "nalin",
+              "facing": "left",
+              "outfit": "home",
+              "expression": "worried",
+              "action": "idle"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_leave",
+              "speaker": "nalin",
+              "text": "अब कहाँ जाओगी?"
+            }
+          ]
+        },
+        {
+          "id": "stay",
+          "scene": "haven",
+          "seconds": 7,
+          "camera": "two_shot",
+          "move": "push",
+          "actors": [
+            {
+              "character": "isha",
+              "facing": "right",
+              "outfit": "storm",
+              "expression": "smile",
+              "action": "hand_to_heart"
+            },
+            {
+              "character": "nalin",
+              "facing": "left",
+              "outfit": "keeper",
+              "expression": "determined",
+              "action": "idle"
+            }
+          ],
+          "dialogue": [
+            {
+              "id": "line_stay",
+              "speaker": "isha",
+              "text": "घर। छह बजे आपकी छुट्टी। फिर मेरी बारी।"
+            }
+          ]
+        }
+      ],
+      "ending": {
+        "type": "resolution",
+        "line": "बरसों बाद उन्हें सुकून की नींद आई।",
+        "cta": "समाप्त",
+        "seconds": 3
+      }
+    }
+  ]
+}

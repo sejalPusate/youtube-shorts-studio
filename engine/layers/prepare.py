@@ -21,6 +21,7 @@ def prepare(source: Path, dest: Path):
     if line['speaker']!='mira' or line['caption'][2]!=shot.dialogue[0].text:
         raise ValueError('Cue or speaker mismatch')
     dest.mkdir(parents=True,exist_ok=True)
+    (dest/'l1.txt').write_text(line['caption'][2],encoding='utf8')
     (dest/'cue.json').write_text(json.dumps({'lines':[line]},indent=2))
     with wave.open(str(source/'mix.wav'),'rb') as audio:
         rate = audio.getframerate()

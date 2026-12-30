@@ -43,11 +43,11 @@ def lips(p, female, weights, smile):
     p.path('fcaf8a',arc(gape+1)[8:14],.55)
 
 
-def portrait(p, female, blink, gaze, concern, weights, smile, wind):
+def portrait(p, female, blink, gaze, concern, weights, smile, wind, *, style=None):
     shadow = 'b25442' if female else '8f4134'
     hair = '27182a' if female else '121a29'
     shine = '603041' if female else '293145'
-    if female:
+    if (style['hair']=='bun' if style else female):
         p.oval(('643046','20172c'),-48,-3,33,41)
         p.path('e49768','-67 -32 Q-92 -13 -73 22 Q-97 -11 -67 -32')
         p.path('a54843','-69 -24 Q-80 -5 -69 17',1.25)
@@ -60,7 +60,7 @@ def portrait(p, female, blink, gaze, concern, weights, smile, wind):
     p.path('ffce8a','42 -24 Q49 12 38 32 L32 43 L44 14 L45 -18')
     p.oval('d37656' if female else 'b46246',-41,8,10,14)
     p.path(shadow,'-46 3 Q-40 -4 -36 8 Q-44 6 -40 14 Q-47 9 -46 3')
-    if female:
+    if ('earrings' in style['accessories'] if style else female):
         p.oval('ffcf66',-42,20,2.6,2.6)
         p.oval('ffed9c',-42,25,1.3,3.8)
         p.path('eb876a','-29 13 Q-13 9 -3 14 Q-21 19 -29 13')
@@ -71,17 +71,20 @@ def portrait(p, female, blink, gaze, concern, weights, smile, wind):
     p.path('ffcf99' if female else 'f3a26e','20 1 L25 15 L20 14')
     p.path('954536','14 18 Q17 20 19 18',.7)
     p.path('a25242','9 42 Q16 45 20 42 Q13 47 9 42')
-    if not female:
+    if ('beard' in style['accessories'] if style else not female):
         p.path('884538','-35 14 Q-29 36 -2 44 Q13 51 30 45 L24 58 Q17 65 4 60 L-26 43')
         for i in range(13):
             x = i*3-21
             y = 42+.46*(x+21)
             p.path('673538',[(x,y),(x+.4,y+1.4)],.54)
     for side,x in [(-1,-11),(1,34)]:
-        eye(p.at(x,-2+side,-.015,1 if side<0 else .76,.98 if female else .88),
+        scale = style['eye_scale'] if style else 1
+        eye(p.at(x,-2+side,-.015,(1 if side<0 else .76)*scale,(.98 if female else .88)*scale),
             female,blink,gaze,concern,side)
     lips(p.at(15,33,-.04),female,weights,smile)
-    if female:
+    if style and style['hair'] not in ('bun','swept'):
+        return
+    if (style['hair']=='bun' if style else female):
         p.path(('472035','23192b'),'-38 17 C-37 -36 6 -27 23 -61 Q35 -40 47 -30 L49 -8 '
                'C66 -40 41 -95 -8 -90 C-61 -88 -72 -50 -54 -6 Q-41 -8 -38 17')
         p.path(shine,'-52 -24 Q-48 -83 20 -77 C-7 -69 -22 -43 -52 -24')
