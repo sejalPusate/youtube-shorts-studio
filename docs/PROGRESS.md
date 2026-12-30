@@ -225,3 +225,105 @@ Get-ChildItem D:\ShortsStudio\assets\*\*.blend | Get-FileHash | Format-List Hash
 The generated take and sync directories vary per run. Replace the sync argument with the printed folder on a new run. tests/test_episode.py adds cut and changed-audio regression checks. 15 tests passed in 45.538 seconds.
 
 tests/check_episode_media.py verified 240 frames, 270×480 at 10 fps, and exactly 24.000 seconds on both streams starting at zero. The final MP4 is 2,145,021 bytes. Matching decoded AAC against each source recording yielded zero measured offset at the intended start positions (correlations 0.9930 Mira and 0.9946 Tavi). This measures audio placement, not phoneme accuracy. I listened to the full decoded track and inspected all 240 decoded thumbnails and five full-size selected frames. Captions were legible, the note remained attached during the lift, and the close-up led into the requested cliffhanger. No changes to source asset hashes. Stopped for episode review.
+
+## 2026-12-30 | 2.5D evaluation • The Folded Promise
+
+**Recommendation** — Adopt 2.5D first for dialogue and reactions if the illustrated style is approved. Retain Blender for camera rotations, full-body blocking and prop contact. No defaults changed. Next gate is visual review, then a two-person shot and folded-note interaction before committing a whole episode.
+
+[Verified preview](D:/Tools/The-Folded-Promise-2.5D-Preview.mp4) and [comparison](D:/ShortsStudio/renders/layered-poc/compare.png). Left is Phase 6 Cycles. Center and right are original illustrations of adult Mira and Tavi. All six original Blender asset hashes matched. No installations, network services or UI.
+
+### Design and scope
+
+New modules under engine/layers
+
+- prepare.py validates the Phase 6 edit with the existing Package schema. It extracts 5.5–8.5 s of mix.wav and reuses the original KittenTTS dialogue, Rhubarb timing and rain audio.
+- art.py handles antialiased vector paths and transforms. portrait.py and actors.py draw layered faces, eyelids, hair, gaze, mouth, scarf, sleeve and hand. render.py samples studio.visemes and animates head pivots, expressions, blinking, gesture, camera push, moving traffic, rain and depth-dependent parallax. FFmpeg adds the subtitle and audio.
+- This proof targets one Mira close-up and cuts to Tavi's reaction at 2.3 seconds. The original 3D interval stays on Mira. New angles and poses would require more drawings. The proof does not implement arbitrary scene packages.
+- System Python 3.11.2 already had opencv-python 4.7.0.72 (Apache 2.0) and NumPy 1.24.3 (BSD-3-Clause). The project .venv runs schema validation and tests. Segoe UI Bold was rasterized locally.
+
+### Measurements
+
+| 30 frames at 270×480 | Time | Peak renderer working set |
+|---|---:|---:|
+| Phase 6 original frames 56–85 | ~152.23 s | Unrecorded |
+| Blender Cycles replay | 296.21 s | 433.54 MiB |
+| 2.5D proof | 7.74 s | 53.50 MiB |
+
+Original elapsed estimate uses f0085.png minus f0055.png modification times. The proof took about 1/20 of this time. benchmark.py measures child-process wall time including startup and PNG writes, and samples Windows peak working set. The fresh Blender replay used four CPU threads and briefly overlapped an untimed first draft near the end. The optimized OpenCV run used two threads and ran separately. The 88% reduction in measured peak compares these renderer processes only. Setup, speech, analysis and encoding are excluded. Timings apply to this excerpt and artwork, not an entire episode. Logs and JSON are in D:\ShortsStudio\renders\layered-poc.
+
+15 regression tests passed in 46.814 s. Verified 30 unique frames, H.264 at 10 fps and AAC, both 3.000 s from zero. Inspected all decoded thumbnails, listened to the excerpt and moved the subtitle below the gesture. Final decoded audio correlation with source was 0.99987 at zero lag. Copy to D:\Tools verified by SHA-256. Use the -Preview.mp4 and review-final.png files.
+
+### PowerShell commands
+
+Run from the project root. For a repeat use a fresh destination directory. The Cycles replay is only needed for benchmarking.
+
+~~~
+$source='D:\ShortsStudio\projects\rain-letters\ep01\phase6'
+$dest='D:\ShortsStudio\renders\layered-poc'
+$bin='D:\Tools\ffmpeg-9.1-essentials_build\bin'
+python -m engine.layers.benchmark $source $dest cycles
+.\.venv\Scripts\python -m engine.layers.prepare $source $dest
+New-Item -ItemType Directory -Force "$dest\layers" | Out-Null
+python -m engine.layers.benchmark $source $dest layers
+$env:SHORTS_DATA_DIR='D:\ShortsStudio'
+.\.venv\Scripts\python -m unittest discover -s tests -v
+$video=Join-Path $dest 'The-Folded-Promise-2.5D-Preview.mp4'
+Set-Location $dest
+& "$bin\ffmpeg.exe" -v error -n -framerate 10 -start_number 56 -i 'layers/frame_%04d.png' -i excerpt.wav -vf "drawtext=fontfile='C\:/Windows/Fonts/segoeuib.ttf':textfile=l1.txt:expansion=none:fontsize=19:fontcolor=white:x=(w-text_w)/2:y=414:box=1:boxcolor=0x06101c@0.78:boxborderw=7:enable='between(t,0.43,2.29)',format=yuv420p" -c:v libx264 -threads 2 -crf 15 -c:a aac -b:a 128k -movflags +faststart $video
+& "$bin\ffprobe.exe" -v error -count_frames -show_entries stream=codec_name,width,height,avg_frame_rate,start_time,duration,nb_read_frames $video
+& "$bin\ffmpeg.exe" -v error -n -i $video -vf 'scale=135:240,tile=6x5' -frames:v 1 review-final.png
+~~~
+
+## 2026-12-30 | Local 2.5D production • preview gate
+
+The default production commands now use a v2 screenplay and a CPU OpenCV worker. Existing v1 inspection, Blender assets and the Phase 6 pipeline remain in place. No tools, models, API keys, subscriptions, database or server were added. The earlier changes in engine/layers/prepare.py and render.py were left intact.
+
+- Added studio/story.py, library.py, production.py, track.py and export.py for validation, versioned imports, episode selection, measured dialogue, Rhubarb animation data, captions and FFmpeg assembly. Updated studio/__main__.py, registry.py and lipsync.py for routing, additional local voice profiles and general speaker IDs.
+- Added engine/layers/people.py, places.py and worker.py. Extended portrait.py with optional styling. Draft and final modes stream frames, use two OpenCV and two x264 threads, cache voice takes, background plates and finished shots, and check stream duration and frame counts before publishing. Rerunning a job resumes at shot granularity.
+- Added projects/borrowed-light/story.json and story.hi.json, requirements-layers.txt and tests/test_story.py. Updated README.md and this log. Borrowed Light is an original 45/45/48-second arc with Isha and Nalin. Shared identity, outfit choices, continuity facts, question IDs and a required final resolution are structural checks. The author still reviews plot and staging.
+
+### Verification
+
+24 tests passed in 12.935 s, including the original 15. A temporary 1-second shot tested a third actor with a wave, a local PNG, snow and a fade. A separate synthetic card test checked cached video, concatenation and a looping WAV. English and Hindi imports succeeded. English Episode 1 timing passed for all nine spoken lines and one establishing shot at both frame rates. No complete episode was rendered.
+
+PowerShell commands run from the project root
+
+~~~powershell
+$env:SHORTS_DATA_DIR='D:\ShortsStudio'
+$py='.\.venv\Scripts\python'
+& $py -m studio --help
+& $py -m studio schema | & $py -c "import json, sys; print(json.load(sys.stdin)['title'])"
+& $py -m studio brief README.md | & $py -c "import sys,json; lines=sys.stdin.read().splitlines(); print('brief schema',json.loads(lines[-1])['title'])"
+& $py -m studio validate projects/rain-letters/ep01/script.json
+& $py -m studio inspect projects/rain-letters/ep01/script.json
+& $py -m studio validate projects/borrowed-light/story.json
+& $py -m studio validate projects/borrowed-light/story.hi.json
+& $py -m studio import projects/borrowed-light/story.json
+& $py -m studio import projects/borrowed-light/story.hi.json
+& $py -m studio inspect borrowed-light
+& $py -m studio validate borrowed-light --timing 1
+& $py -m studio preview borrowed-light --episode 1 --shots blackout
+& $py -m studio preview borrowed-light --episode 1 --shots shore,signal,doubt
+& $py -m studio preview borrowed-light --lang hi --shots blackout
+Measure-Command { & $py -m studio preview borrowed-light --shots blackout --preset final | Out-Host } | Select-Object TotalSeconds
+& $py -m studio preview borrowed-light --shots shore,signal,doubt
+& $py -m unittest discover -s tests -v
+git -c safe.directory=C:/Projects/yt-shorts-app diff --check
+~~~
+
+The schema and brief checks returned Story. The v1 commands reported the existing missing rain SFX and remained planning-only. The second coast run reused all three shots. The 3.5 s full-HD preview took 8.924 s in the latest build with cached dialogue and fresh frames. An earlier build took 7.151 s. These are short single-shot wall times. Full episode speed, memory peak and series export are unmeasured.
+
+### Review media
+
+Originals live under D:\ShortsStudio\projects\borrowed-light\<language>\ep01\previews with timing JSON. Latest filenames follow. All four decoded to distinct frames, H.264 and AAC from zero with matching durations. Checked using ffprobe -v error -count_frames -show_streams -of json and FFmpeg raw grayscale and mono 24 kHz PCM decodes against the scheduled mix. Correlation at zero offset measures mux alignment only. Visually reviewed the workshop, pan, storm coat, gesture, two-shot, and Hindi caption shaping. Fixed the coat edge, kept rain at native resolution and verified the change.
+
+| Language and preset | MP4 | Frames | Duration | Audio correlation |
+| --- | --- | --- | --- | --- |
+| en final | borrowed-light-final-ce289217a0b1.mp4 | 84 at 24 fps | 3.500 s | 0.99972 |
+| en draft | borrowed-light-draft-0bd416d44294.mp4 | 35 at 10 fps | 3.500 s | 0.99972 |
+| en draft | borrowed-light-draft-12ea99da3be2.mp4 | 102 at 10 fps | 10.200 s | 0.99979 |
+| hi draft | borrowed-light-draft-304e0b7866f4.mp4 | 35 at 10 fps | 3.500 s | 0.99984 |
+
+SHA-256 verified copies in D:\Tools are Borrowed-Light-01-Workshop-HD.mp4, Borrowed-Light-02-Coast.mp4 and Borrowed-Light-03-Hindi.mp4. Art and procedural clock/surf effects are original. English uses Kitten Nano profiles 3-f and 4-m, Hindi uses eSpeak NG with approximate Rhubarb phonetic cues. Model and tool sources and terms are recorded in the Phase 4, Phase 5 and 2.5D evaluation entries. No music or third-party illustrations were used in the previews.
+
+**Next gate** — review the previews and obtain approval for one English Episode 1 render, The Dark Watch, 45 seconds at 1080×1920 and 24 fps. Full episodes, the Hindi arc and batch encoding remain unverified. Use a recorded Hindi track for more natural delivery. The renderer supports staged upper-body performances with up to two visible actors, two procedural sets, or an imported backdrop. Arbitrary interactions and semantic interpretation of prose require authoring. The story brief prints a manual prompt and sends nothing externally.

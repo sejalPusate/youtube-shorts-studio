@@ -13,6 +13,8 @@ NOTE = DATA / "assets" / "props" / "folded_note.blend"
 MODEL = DATA / "models" / "kitten-0.8-int8"
 VOICES = {"en_mira": "expr-voice-2-f", "en_tavi": "expr-voice-2-m",
           "hi_mira": "hi+f3", "hi_tavi": "hi+m3"}
+VOICES.update({f"en_{sex}{i}": f"expr-voice-{i}-{sex}" for sex in "fm" for i in range(2, 6)})
+VOICES.update({"hi_f3": "hi+f3", "hi_m3": "hi+m3"})
 
 
 def voice_status(voice: str) -> str:

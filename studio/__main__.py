@@ -31,6 +31,21 @@ def load(name: str) -> Package:
 
 
 def main() -> int:
+    if len(sys.argv)>1:
+        command = sys.argv[1]
+        layered = command in ('import','brief','schema','preview','render','-h','--help')
+        if command in ('validate','inspect') and len(sys.argv)>2:
+            source = Path(sys.argv[2])
+            layered = source.suffix.lower() != '.json' and not str(source).startswith('-')
+            if source.suffix.lower()=='.json' and '..' not in source.parts and source.is_file():
+                try:
+                    raw = json.loads(source.read_text(encoding='utf-8-sig'))
+                    layered = isinstance(raw,dict) and raw.get('schema_version')=='2.0'
+                except (ValueError,OSError):
+                    pass
+        if layered:
+            from .production import main as run_story
+            return run_story(sys.argv[1:])
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=["validate", "inspect"])
     parser.add_argument("package")
